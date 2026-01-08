@@ -27,7 +27,7 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background-color: rgba(17, 17, 17, 0.85);
+  background-color: rgba(83, 210, 28, 0.85);
   color: white;
   padding: 1rem 2rem;
   backdrop-filter: blur(8px);
@@ -455,4 +455,453 @@ body {
     margin-bottom: 0.75rem;
   }
 }
+/* ==================== UPLOAD BUTTON STYLES ==================== */
 
+#upload-btn {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  padding: 10px 10px;
+  border-radius: 10px;
+  cursor: pointer;
+ 
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  letter-spacing: 0.3px;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.25);
+ 
+  align-items: center;
+  justify-content: center;
+   
+  margin: 0 5px;
+}
+
+#upload-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.7s ease;
+  z-index: -1;
+}
+
+#upload-btn:hover {
+  background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+}
+
+#upload-btn:hover::before {
+  left: 100%;
+}
+
+#upload-btn:active {
+  transform: translateY(-1px) scale(1.02);
+  transition: transform 0.1s;
+}
+
+/* ==================== UPLOAD MODAL STYLES ==================== */
+
+#upload-modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.7);
+  z-index: 1002;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+#upload-modal .modal-content {
+  max-width: 520px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: linear-gradient(135deg, #f8f9ff 0%, #ffffff 100%);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 20px 60px rgba(102, 126, 234, 0.15);
+  animation: modalSlideIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  padding: 30px;
+  margin: auto;
+  position: relative;
+}
+
+#upload-modal .close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  font-size: 28px;
+  font-weight: bold;
+  color: #667eea;
+  cursor: pointer;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+  z-index: 1003;
+}
+
+#upload-modal .close:hover {
+  background: rgba(102, 126, 234, 0.1);
+  transform: rotate(90deg);
+}
+
+#upload-modal .modal-content h2 {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-size: 1.8rem;
+  margin: 10px 0 25px 0;
+  text-align: center;
+  font-weight: 700;
+  padding-right: 40px; /* Space for close button */
+}
+
+/* ==================== UPLOAD FORM STYLES ==================== */
+
+.upload-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  position: relative;
+}
+
+.form-group label {
+  font-weight: 600;
+  color: #2d3748;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.form-group label::before {
+  content: '•';
+  color: #667eea;
+  font-size: 1.2rem;
+  line-height: 0;
+}
+
+.form-group.required label::after {
+  content: '*';
+  color: #ff4757;
+  margin-left: 4px;
+  font-size: 1.1rem;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  padding: 14px 16px;
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  font-size: 1rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  background: white;
+  color: #2d3748;
+  font-family: inherit;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.form-group input:hover,
+.form-group select:hover,
+.form-group textarea:hover {
+  border-color: #cbd5e0;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.15);
+  transform: translateY(-2px);
+}
+
+.form-group textarea {
+  min-height: 100px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+/* Custom select arrow */
+.form-group select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%23667eea' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  background-size: 16px;
+  padding-right: 45px;
+}
+
+/* ==================== FILE UPLOAD STYLES ==================== */
+
+.file-input-wrapper {
+  position: relative;
+  border: 2px dashed #cbd5e0;
+  border-radius: 12px;
+  padding: 30px 20px;
+  text-align: center;
+  background: #f8fafc;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  margin-top: 5px;
+}
+
+.file-input-wrapper:hover {
+  border-color: #667eea;
+  background: rgba(102, 126, 234, 0.05);
+  transform: translateY(-2px);
+}
+
+.file-input-wrapper input[type="file"] {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.file-input-wrapper .upload-icon {
+  font-size: 2.5rem;
+  color: #667eea;
+  margin-bottom: 10px;
+  display: block;
+}
+
+.file-input-wrapper .upload-text {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #2d3748;
+  margin-bottom: 8px;
+}
+
+.file-input-wrapper small {
+  color: #718096;
+  font-size: 0.85rem;
+  display: block;
+  max-width: 300px;
+  margin: 0 auto;
+  line-height: 1.4;
+}
+
+/* ==================== IMAGE PREVIEW STYLES ==================== */
+
+#image-preview {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+  gap: 12px;
+  margin-top: 15px;
+  padding: 15px;
+  background: #f8fafc;
+  border-radius: 12px;
+  min-height: 120px;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.preview-image {
+  width: 100%;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 2px solid white;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.preview-image:hover {
+  transform: translateY(-4px) scale(1.05);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  border-color: #667eea;
+  z-index: 2;
+}
+
+/* ==================== SUBMIT BUTTON STYLES ==================== */
+
+.upload-submit-btn {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 16px 32px;
+  border: none;
+  border-radius: 12px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 1.5rem;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.upload-submit-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: left 0.7s ease;
+}
+
+.upload-submit-btn:hover {
+  background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 12px 30px rgba(102, 126, 234, 0.35);
+  letter-spacing: 0.8px;
+}
+
+.upload-submit-btn:hover::before {
+  left: 100%;
+}
+
+.upload-submit-btn:active {
+  transform: translateY(-2px) scale(1.01);
+  transition: transform 0.1s;
+}
+
+/* ==================== ANIMATIONS ==================== */
+
+@keyframes modalSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-30px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.upload-form > * {
+  animation: fadeIn 0.5s ease forwards;
+  opacity: 0;
+}
+
+.upload-form > *:nth-child(1) { animation-delay: 0.1s; }
+.upload-form > *:nth-child(2) { animation-delay: 0.2s; }
+.upload-form > *:nth-child(3) { animation-delay: 0.3s; }
+.upload-form > *:nth-child(4) { animation-delay: 0.4s; }
+.upload-form > *:nth-child(5) { animation-delay: 0.5s; }
+.upload-form > *:nth-child(6) { animation-delay: 0.6s; }
+.upload-form > *:nth-child(7) { animation-delay: 0.7s; }
+.upload-form > *:nth-child(8) { animation-delay: 0.8s; }
+
+/* ==================== RESPONSIVE DESIGN ==================== */
+
+@media (max-width: 768px) {
+  #upload-modal {
+    padding: 15px;
+  }
+  
+  #upload-modal .modal-content {
+    max-height: 85vh;
+    padding: 20px;
+    margin: 0;
+  }
+  
+  #upload-btn {
+    padding: 8px 16px;
+    font-size: 0.9rem;
+  }
+  
+  .upload-form {
+    gap: 1rem;
+  }
+  
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    padding: 12px 14px;
+  }
+  
+  .file-input-wrapper {
+    padding: 25px 15px;
+  }
+  
+  .upload-submit-btn {
+    padding: 14px 24px;
+    font-size: 1rem;
+  }
+  
+  #image-preview {
+    grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+    gap: 10px;
+    max-height: 180px;
+  }
+  
+  .preview-image {
+    height: 80px;
+  }
+}
+
+@media (max-width: 480px) {
+  #upload-modal .modal-content h2 {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+  }
+  
+  #upload-modal .close {
+    top: 15px;
+    right: 15px;
+    font-size: 24px;
+    width: 35px;
+    height: 35px;
+  }
+  
+  .upload-form {
+    gap: 0.8rem;
+  }
+  
+  #image-preview {
+    grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+    max-height: 160px;
+  }
+  
+  .preview-image {
+    height: 70px;
+  }
+}

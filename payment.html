@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>Payment | SneakerVerse</title>
+  <title>Payment | temu shoes</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <style>
     * {
@@ -20,7 +20,7 @@
     }
 
     header {
-      background: rgba(17, 17, 17, 0.85);
+      background: rgba(83, 210, 28, 0.85);
       color: white;
       padding: 1rem 2rem;
       display: flex;
@@ -117,11 +117,75 @@
     strong {
       font-size: 1.05rem;
     }
+
+    /* New styles for seller button */
+    .seller-section {
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    .seller-button {
+      background-color: #53D21C;
+      color: white;
+      padding: 0.8rem 1.5rem;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: bold;
+      transition: background-color 0.3s;
+    }
+
+    .seller-button:hover {
+      background-color: #45b517;
+    }
+
+    .seller-contact {
+      margin-top: 1rem;
+      padding: 1rem;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 8px;
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .seller-contact.show {
+      display: block;
+    }
+
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.8rem;
+      margin: 0.5rem 0;
+      background: #f8f9fa;
+      border-radius: 6px;
+      text-decoration: none;
+      color: #333;
+      transition: background-color 0.2s;
+    }
+
+    .contact-link:hover {
+      background: #e9ecef;
+    }
+
+    .contact-link img {
+      width: 20px;
+      height: 20px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
   </style>
 </head>
 <body>
   <header>
-    <div class="logo">SneakerVerse</div>
+    <div class="logo">temu shoes</div>
     <nav>
       <a href="index.html">Home</a>
     </nav>
@@ -161,6 +225,40 @@
       <p><strong>Grand Total: $<span id="grandTotal">0.00</span></strong></p>
       <button type="submit">Pay Now</button>
     </form>
+
+    <!-- New seller section -->
+    <div class="seller-section">
+      <button class="seller-button" onclick="toggleSellerContact()">Deal with Seller</button>
+      <div class="seller-contact" id="sellerContact">
+        <h3>Contact the Seller</h3>
+        <p>Connect directly with our seller for inquiries:</p>
+        
+        <a href="mailto:seller@temushoes.com?subject=Inquiry%20about%20shoes&body=Hello,%20I%20have%20a%20question%20about%20the%20shoes..." 
+           class="contact-link" target="_blank">
+          📧 Email: seller@temushoes.com
+        </a>
+        
+        <a href="https://wa.me/1234567890?text=Hello,%20I'm%20interested%20in%20your%20shoes" 
+           class="contact-link" target="_blank">
+          💬 WhatsApp: +1 (234) 567-890
+        </a>
+        
+        <a href="https://www.facebook.com/temushoesseller" 
+           class="contact-link" target="_blank">
+          📘 Facebook: Temu Shoes Seller
+        </a>
+        
+        <a href="https://www.instagram.com/temushoesseller" 
+           class="contact-link" target="_blank">
+          📷 Instagram: @temushoesseller
+        </a>
+        
+        <a href="tel:+1234567890" 
+           class="contact-link">
+          📞 Call: +1 (234) 567-890
+        </a>
+      </div>
+    </div>
   </section>
 
   <script>
@@ -202,6 +300,17 @@
       } else {
         cvvInput.type = "password";
         btn.textContent = "Show";
+      }
+    }
+
+    // New function for seller contact toggle
+    function toggleSellerContact() {
+      const sellerContact = document.getElementById('sellerContact');
+      sellerContact.classList.toggle('show');
+      
+      // Scroll to show the contact info if it's being opened
+      if (sellerContact.classList.contains('show')) {
+        sellerContact.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       }
     }
 
